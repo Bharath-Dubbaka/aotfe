@@ -6,7 +6,16 @@ import gsap from "gsap";
 const TEXT =
    "avakaya on toast ★ అవకాయ ఆన్ టోస్ట్ ★ spicy · tangy · made to last ★ ";
 
-export default function Marquee() {
+export default function Marquee({
+   text = TEXT,
+   duration = 28,
+   className = "border-y-2 border-fg bg-a py-3 font-display text-3xl text-white",
+}) {
+   // gsap line:   duration,   (instead of 28)      effect deps: [duration]
+   // wrapper:     <div className={`overflow-hidden ${className}`}>
+   // inner div:   className="flex w-max whitespace-nowrap"
+   // both spans:  {text.repeat(4)}
+
    const ref = useRef(null);
 
    useEffect(() => {
@@ -24,7 +33,7 @@ export default function Marquee() {
       <div className="overflow-hidden border-y-2 border-fg bg-a py-3 text-white">
          <div
             ref={ref}
-            className="flex w-max whitespace-nowrap font-display text-3xl"
+            className="flex w-max whitespace-nowrap font-display text-sm"
          >
             <span>{TEXT.repeat(4)}</span>
             <span aria-hidden>{TEXT.repeat(4)}</span>

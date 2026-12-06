@@ -15,7 +15,8 @@ export default function Contact() {
    }
 
    return (
-      <section id="contact" className="mx-auto max-w-2xl px-4 py-24">
+      <section id="contact">
+         {" "}
          <Win title="write_to_us.doc">
             {sent ? (
                <p className="font-display text-2xl">

@@ -1,6 +1,7 @@
 // app/layout.js — root layout. Loads fonts and sets the default theme.
 import { Abril_Fatface, Space_Mono, Noto_Sans_Telugu } from "next/font/google";
 import "./globals.css";
+import Providers from "../app/components/Providers.jsx";
 
 // Display font: fat retro poster serif for headings
 const display = Abril_Fatface({
@@ -35,7 +36,9 @@ export default function RootLayout({ children }) {
          suppressHydrationWarning
          className={`${display.variable} ${ui.variable} ${te.variable}`}
       >
-         <body>{children}</body>
+         <body>
+            <Providers>{children}</Providers>
+         </body>{" "}
       </html>
    );
 }

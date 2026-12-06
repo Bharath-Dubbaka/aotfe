@@ -37,6 +37,23 @@
    --title: #16227a;
 }
 
+[data-theme="steel"] {
+   /* sleek greys + whites */
+   --bg: #eceef0;
+   --fg: #15171a;
+   /* --a: #464c55;
+   --b: #8a9099;
+   --c: #ffffff;
+   --win: #d9dcdf;
+   --title: #23272d; */
+   --fg: #2a1410;
+   --a: #c8261b;
+   --b: #1f5a3a;
+   --c: #e6d8c7;
+   --win: #c9c1ae;
+   --title: #7a1510;
+}
+
 @theme inline {
    --color-bg: var(--bg);
    --color-fg: var(--fg);
@@ -91,9 +108,12 @@ body {
       inset 2px 2px 0 rgba(255, 255, 255, 0.6);
    padding: 0.25rem 0.75rem;
    cursor: pointer;
+   display: inline-block;
 }
 .btn:active,
-.btn[aria-pressed="true"] {
+.btn:active,
+.btn[aria-pressed="true"],
+.btn[aria-current="page"] {
    box-shadow:
       inset 2px 2px 0 rgba(0, 0, 0, 0.45),
       inset -2px -2px 0 rgba(255, 255, 255, 0.4);
