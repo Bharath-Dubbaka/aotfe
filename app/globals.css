@@ -1,26 +1,155 @@
+/* =====================================================
+   globals.css — theme tokens, Win95 bevels, fabric swatches
+   Switch palette by changing <html data-theme="...">
+   ===================================================== */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 3 switchable palettes — change via <html data-theme="..."> */
+:root,
+[data-theme="avakaya"] {
+   /* chilli red + ghee cream + curry-leaf green */
+   --bg: #f3e6c8;
+   --fg: #2a1410;
+   --a: #c8261b;
+   --b: #1f5a3a;
+   --c: #e6d8c7;
+   --win: #e9d9b4;
+   --title: #7a1510;
+}
+[data-theme="gongura"] {
+   /* maroon + magenta pickle + mustard */
+   --bg: #2a0e1c;
+   --fg: #fbe9d0;
+   --a: #e0245e;
+   --b: #f2a93b;
+   --c: #7ad0b8;
+   --win: #4a1a33;
+   --title: #e0245e;
+}
+[data-theme="indigo"] {
+   /* indigo dye + turmeric + chalk */
+   --bg: #dfe6f2;
+   --fg: #101a3a;
+   --a: #2a3cb0;
+   --b: #e8a317;
+   --c: #d9487a;
+   --win: #c8d3ea;
+   --title: #16227a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+   --color-bg: var(--bg);
+   --color-fg: var(--fg);
+   --color-a: var(--a);
+   --color-b: var(--b);
+   --color-c: var(--c);
+   --color-win: var(--win);
+   --color-title: var(--title);
+   --font-display: var(--f-display);
+   --font-ui: var(--f-ui);
+   --font-te: var(--f-te);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+   background: var(--bg);
+   color: var(--fg);
+   transition:
+      background 0.5s,
+      color 0.5s;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+   font-family: var(--f-ui), monospace;
+   overflow-x: hidden;
+}
+.lenis,
+.lenis body {
+   height: auto;
+}
+.te {
+   font-family: var(--f-te), sans-serif;
+}
+
+/* 90s window bevels */
+.bevel {
+   background: var(--win);
+   box-shadow:
+      inset -2px -2px 0 rgba(0, 0, 0, 0.45),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.6),
+      4px 4px 0 rgba(0, 0, 0, 0.35);
+   border: 2px solid var(--fg);
+}
+.bevel-in {
+   box-shadow:
+      inset 2px 2px 0 rgba(0, 0, 0, 0.45),
+      inset -2px -2px 0 rgba(255, 255, 255, 0.5);
+}
+.btn {
+   background: var(--win);
+   border: 2px solid var(--fg);
+   box-shadow:
+      inset -2px -2px 0 rgba(0, 0, 0, 0.4),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.6);
+   padding: 0.25rem 0.75rem;
+   cursor: pointer;
+}
+.btn:active,
+.btn[aria-pressed="true"] {
+   box-shadow:
+      inset 2px 2px 0 rgba(0, 0, 0, 0.45),
+      inset -2px -2px 0 rgba(255, 255, 255, 0.4);
+   transform: translate(1px, 1px);
+}
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible {
+   outline: 2px dashed var(--a);
+   outline-offset: 2px;
+}
+.titlebar {
+   background: linear-gradient(90deg, var(--title), var(--a));
+   color: #fff;
+}
+.desktop {
+   background-image: radial-gradient(var(--fg) 1px, transparent 1.5px);
+   background-size: 14px 14px;
+   background-color: color-mix(in srgb, var(--b) 22%, var(--bg));
+}
+
+/* Ikat / kalamkari-inspired fabric swatches (pure CSS, replace with photos later) */
+.fab-0 {
+   background: repeating-conic-gradient(
+         from 45deg at 50% 50%,
+         var(--a) 0 25%,
+         var(--c) 0 50%
+      )
+      0 0/36px 36px;
+}
+.fab-1 {
+   background: repeating-linear-gradient(
+      135deg,
+      var(--b) 0 10px,
+      var(--bg) 10px 14px,
+      var(--a) 14px 24px,
+      var(--bg) 24px 28px
+   );
+}
+.fab-2 {
+   background:
+      radial-gradient(circle at 50% 50%, var(--c) 0 6px, transparent 7px) 0
+         0/24px 24px,
+      var(--a);
+}
+.fab-3 {
+   background:
+      linear-gradient(45deg, var(--b) 25%, transparent 25% 75%, var(--b) 75%) 0
+         0/28px 28px,
+      linear-gradient(45deg, var(--b) 25%, var(--c) 25% 75%, var(--b) 75%) 14px
+         14px/28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   * {
+      animation: none !important;
+      transition: none !important;
+   }
 }
