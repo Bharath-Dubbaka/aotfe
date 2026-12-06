@@ -2,10 +2,10 @@
 
 // Palettes — ids must match the [data-theme="..."] blocks in globals.css
 export const THEMES = [
+   { id: "steel", label: "Steel" }, // sleek greys + whites
    { id: "avakaya", label: "Avakaya" }, // chilli red + ghee cream + curry-leaf green
    { id: "gongura", label: "Gongura" }, // maroon + magenta + mustard (dark)
    { id: "indigo", label: "Indigo" }, // indigo dye + turmeric + chalk
-   { id: "steel", label: "Steel" }, // sleek greys + whites
 ];
 
 // `img` lives in /public/images/products (missing file = pattern fallback shows).
