@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
       // suppressHydrationWarning: theme attribute is changed on the client from localStorage
       <html
          lang="en"
-         data-theme="avakaya"
+         data-theme="steel"
          suppressHydrationWarning
          className={`${display.variable} ${ui.variable} ${te.variable}`}
       >

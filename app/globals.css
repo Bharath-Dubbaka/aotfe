@@ -6,6 +6,22 @@
 
 /* 3 switchable palettes — change via <html data-theme="..."> */
 :root,
+[data-theme="steel"] {
+   /* sleek greys + whites */
+   --bg: #eceef0;
+   --fg: #15171a;
+   /* --a: #464c55;
+   --b: #8a9099;
+   --c: #ffffff;
+   --win: #d9dcdf;
+   --title: #23272d; */
+   --fg: #2a1410;
+   --a: #c8261b;
+   --b: #1f5a3a;
+   --c: #e6d8c7;
+   --win: #c9c1ae;
+   --title: #7a1510;
+}
 [data-theme="avakaya"] {
    /* chilli red + ghee cream + curry-leaf green */
    --bg: #f3e6c8;
@@ -35,23 +51,6 @@
    --c: #d9487a;
    --win: #c8d3ea;
    --title: #16227a;
-}
-
-[data-theme="steel"] {
-   /* sleek greys + whites */
-   --bg: #eceef0;
-   --fg: #15171a;
-   /* --a: #464c55;
-   --b: #8a9099;
-   --c: #ffffff;
-   --win: #d9dcdf;
-   --title: #23272d; */
-   --fg: #2a1410;
-   --a: #c8261b;
-   --b: #1f5a3a;
-   --c: #e6d8c7;
-   --win: #c9c1ae;
-   --title: #7a1510;
 }
 
 @theme inline {

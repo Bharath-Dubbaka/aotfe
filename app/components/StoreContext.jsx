@@ -7,7 +7,7 @@ const Store = createContext(null);
 export const useStore = () => useContext(Store);
 
 export function StoreProvider({ children }) {
-   const [theme, setTheme] = useState("avakaya");
+   const [theme, setTheme] = useState("steel");
    const [cart, setCart] = useState([]); // [{ id, size, qty }]
    const [ready, setReady] = useState(false); // true once localStorage has been read
    const [loaded, setLoaded] = useState(false); // true once the intro loader is finished

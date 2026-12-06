@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function useTheme() {
-   const [theme, setTheme] = useState("avakaya");
+   const [theme, setTheme] = useState("steel");
 
    // On first load: restore the saved palette
    useEffect(() => {
